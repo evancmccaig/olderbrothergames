@@ -20,6 +20,7 @@ html {
 
 body,
 body.dark\:bg-neutral-800 {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
   background: transparent !important;
   color: var(--obg-text) !important;
 }
@@ -61,7 +62,7 @@ body.dark\:bg-neutral-800 {
 
 .obg-title {
   font-size: 2rem;
-  font-weight: 400;
+  font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -70,6 +71,7 @@ body.dark\:bg-neutral-800 {
 .obg-headline {
   margin-top: 0.35rem;
   font-size: 1.05rem;
+  font-weight: 600;
   color: #5a3a42;
 }
 
@@ -88,7 +90,9 @@ body.dark\:bg-neutral-800 {
   border-radius: 1.25rem;
   background: var(--obg-button);
   color: #fff;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-decoration: none;
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
