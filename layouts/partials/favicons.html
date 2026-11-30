@@ -1,0 +1,4 @@
+{{ with resources.Get "gameicon.png" }}
+  <link rel="icon" type="image/png" href="{{ .RelPermalink }}" />
+  <link rel="apple-touch-icon" href="{{ .RelPermalink }}" />
+{{ end }}
