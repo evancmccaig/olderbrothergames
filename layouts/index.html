@@ -1,0 +1,42 @@
+{{ define "main" }}
+  <article class="obg-links">
+    <header class="obg-header">
+      {{ with .Site.Params.Author.image }}
+        {{ with resources.Get . }}
+          {{ $img := .Resize "320x webp" }}
+          <div class="obg-avatar">
+            <img
+              src="{{ $img.RelPermalink }}"
+              width="160"
+              height="160"
+              alt="{{ $.Site.Params.Author.name | default $.Site.Title }}"
+            />
+          </div>
+        {{ end }}
+      {{ end }}
+      <h1 class="obg-title">{{ .Site.Params.Author.name | default .Site.Title }}</h1>
+      {{ with .Site.Params.Author.headline }}
+        <p class="obg-headline">{{ . | markdownify | emojify }}</p>
+      {{ end }}
+    </header>
+    {{ with .Site.Params.Author.links }}
+      <nav class="obg-buttons">
+        {{ range $links := . }}
+          {{ range $type, $data := $links }}
+            {{ $href := $data }}
+            {{ $text := $type }}
+            {{ $target := "_blank" }}
+            {{ if reflect.IsMap $data }}
+              {{ with $data.href }}{{ $href = . }}{{ end }}
+              {{ with $data.text }}{{ $text = . }}{{ end }}
+              {{ with $data.target }}{{ $target = . }}{{ end }}
+            {{ end }}
+            <a class="obg-button obg-button-{{ $type }}" href="{{ $href }}" target="{{ $target }}" rel="me noopener noreferrer">
+              {{ $text | emojify }}
+            </a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}
