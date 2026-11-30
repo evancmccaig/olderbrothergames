@@ -3,12 +3,12 @@
     <header class="obg-header">
       {{ with .Site.Params.Author.image }}
         {{ with resources.Get . }}
-          {{ $img := .Resize "320x webp" }}
+          {{ $img := .Resize "400x webp" }}
           <div class="obg-avatar">
             <img
               src="{{ $img.RelPermalink }}"
-              width="160"
-              height="160"
+              width="200"
+              height="200"
               alt="{{ $.Site.Params.Author.name | default $.Site.Title }}"
             />
           </div>
