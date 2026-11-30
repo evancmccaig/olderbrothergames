@@ -13,7 +13,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   links = [
     { itchio = { href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry", text = ":video_game: Play Hand to Hand Wizardry", icon = "" } },
     { instagram = { href = "https://www.instagram.com/olderbrothergames.dev/", text = "Instagram" } },
-    { discord = { href = "https://discord.gg/TODO", text = "Join our Discord" } },
+    { discord = { href = "https://discord.gg/7AK2h5Wq", text = "Join our Discord" } },
   ]
 
 [markup.goldmark.renderer]
