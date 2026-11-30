@@ -1,11 +1,18 @@
-/* Link page — soft pink faceted background, pill buttons */
+/* Link page — dark fantasy theme
+   Palette: "BloodMoon21" by Ademack (lospec.com/palette-list/bloodmoon21)
+   #130310 #1d0518 #270721 #3c0921 #520b20 #7d0f1f #a8141d #d3181c #ff252b
+   Light text (#f1e4e6 / #c9a9b0) is an added parchment tone for readability. */
 :root {
-  --obg-bg: #fbd3d6;
-  --obg-facet-1: rgba(255, 182, 196, 0.45);
-  --obg-facet-2: rgba(255, 236, 238, 0.55);
-  --obg-button: #ee4c80;
-  --obg-button-hover: #d93a6d;
-  --obg-text: #1a1a1a;
+  --obg-bg: #130310;
+  --obg-facet-1: rgba(39, 7, 33, 0.85);   /* #270721 dark purple */
+  --obg-facet-2: rgba(60, 9, 33, 0.55);   /* #3c0921 */
+  --obg-button: #520b20;                  /* maroon */
+  --obg-button-hover: #7d0f1f;
+  --obg-accent: #a8141d;                  /* crimson */
+  --obg-accent-bright: #d3181c;
+  --obg-avatar-bg: #1d0518;
+  --obg-text: #f1e4e6;
+  --obg-text-muted: #c9a9b0;
 }
 
 html {
@@ -44,9 +51,9 @@ body.dark\:bg-neutral-800 {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: #fff;
-  border: 4px solid var(--obg-button);
-  box-shadow: 0 6px 18px rgba(238, 76, 128, 0.25);
+  background: var(--obg-avatar-bg);
+  border: 4px solid var(--obg-accent);
+  box-shadow: 0 0 24px rgba(168, 20, 29, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,7 +79,7 @@ body.dark\:bg-neutral-800 {
   margin-top: 0.35rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #5a3a42;
+  color: var(--obg-text-muted);
 }
 
 .obg-buttons {
@@ -89,7 +96,8 @@ body.dark\:bg-neutral-800 {
   padding: 0.85rem 1.5rem;
   border-radius: 1.25rem;
   background: var(--obg-button);
-  color: #fff;
+  border: 1px solid var(--obg-accent);
+  color: var(--obg-text);
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -100,16 +108,23 @@ body.dark\:bg-neutral-800 {
 .obg-button:hover,
 .obg-button:focus-visible {
   background: var(--obg-button-hover);
+  border-color: var(--obg-accent-bright);
+  box-shadow: 0 4px 16px rgba(211, 24, 28, 0.35);
   transform: translateY(-2px);
 }
 
 .obg-button:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--obg-accent-bright);
   outline-offset: 3px;
 }
 
 footer p {
-  color: #7a5a62 !important;
+  color: var(--obg-text-muted) !important;
+  opacity: 0.75;
+}
+
+footer a:hover {
+  color: var(--obg-accent-bright) !important;
 }
 
 @media (max-width: 640px) {
