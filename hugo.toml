@@ -8,7 +8,6 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
 [params.author]
   name = "Older Brother Games"
-  headline = "Indie game studio"
   image = "gameicon.png"
   links = [
     { itchio = { href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry", text = "Play Hand to Hand Wizardry" } },
