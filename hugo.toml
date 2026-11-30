@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   name = "Older Brother Games"
   image = "gameicon.png"
   links = [
-    { itchio = { href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry", text = "Play Hand to Hand Wizardry" } },
+    { itchio = { href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry", text = "Hand to Hand Wizardry" } },
     { instagram = { href = "https://www.instagram.com/olderbrothergames.dev/", text = "Instagram" } },
     { discord = { href = "https://discord.gg/UHNvDjzvNR", text = "Join our Discord" } },
   ]
