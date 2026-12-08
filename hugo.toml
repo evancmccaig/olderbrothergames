@@ -6,6 +6,9 @@ theme = "lynx"
 enableEmoji = true
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
+[params]
+  contactEmail = "contact@olderbrothergames.com"
+
 [params.author]
   name = "Older Brother Games"
   image = "gameicon.png"

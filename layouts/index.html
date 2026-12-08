@@ -38,5 +38,22 @@
         {{ end }}
       </nav>
     {{ end }}
+    {{ with .Site.Params.contactEmail }}
+      <section class="obg-contact" aria-labelledby="obg-contact-label">
+        <div class="obg-divider" aria-hidden="true">
+          <span class="obg-divider-line"></span>
+          <span class="obg-divider-diamond"></span>
+          <span class="obg-divider-line"></span>
+        </div>
+        <h2 id="obg-contact-label" class="obg-contact-label">Contact Us</h2>
+        <a class="obg-contact-email" href="mailto:{{ . }}">
+          <svg class="obg-contact-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span>{{ . }}</span>
+        </a>
+      </section>
+    {{ end }}
   </article>
 {{ end }}

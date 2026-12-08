@@ -12,6 +12,7 @@
   --obg-accent-bright: #d3181c;
   --obg-text: #f1e4e6;
   --obg-text-muted: #c9a9b0;
+  --obg-gold: #e8a33a;                    /* mask gold, from the game icon */
 }
 
 html {
@@ -109,6 +110,80 @@ body.dark\:bg-neutral-800 {
   outline-offset: 3px;
 }
 
+/* Contact section */
+.obg-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 38rem;
+  margin-top: 3.5rem;
+}
+
+.obg-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 16rem;
+  margin-bottom: 1.75rem;
+}
+
+.obg-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--obg-accent);
+  opacity: 0.7;
+}
+
+.obg-divider-diamond {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--obg-gold);
+  transform: rotate(45deg);
+}
+
+.obg-contact-label {
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--obg-text-muted);
+}
+
+.obg-contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--obg-gold);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease;
+}
+
+.obg-contact-icon {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.obg-contact-email:hover span,
+.obg-contact-email:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.obg-contact-email:focus-visible {
+  outline: 3px solid var(--obg-accent-bright);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
 footer p {
   color: var(--obg-text-muted) !important;
   opacity: 0.75;
@@ -121,4 +196,6 @@ footer a:hover {
 @media (max-width: 640px) {
   .obg-buttons { gap: 1.25rem; }
   .obg-title { font-size: 1.6rem; }
+  .obg-contact { margin-top: 2.5rem; }
+  .obg-contact-email { font-size: 1.25rem; }
 }
