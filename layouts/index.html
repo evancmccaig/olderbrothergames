@@ -19,24 +19,51 @@
         <p class="obg-headline">{{ . | markdownify | emojify }}</p>
       {{ end }}
     </header>
+    {{ with .Site.Params.playNow }}
+      <section class="obg-section obg-play" aria-labelledby="obg-play-title">
+        <h2 id="obg-play-title" class="obg-section-title">Play Now</h2>
+        {{ $webm := resources.Get .webm }}
+        {{ $mp4 := resources.Get .mp4 }}
+        {{ $poster := resources.Get .poster }}
+        <a class="obg-play-banner" href="{{ .href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .alt }}">
+          <video
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            width="960"
+            height="400"
+            aria-hidden="true"
+            {{ with $poster }}poster="{{ .RelPermalink }}"{{ end }}
+          >
+            {{ with $webm }}<source src="{{ .RelPermalink }}" type="video/webm" />{{ end }}
+            {{ with $mp4 }}<source src="{{ .RelPermalink }}" type="video/mp4" />{{ end }}
+          </video>
+        </a>
+      </section>
+    {{ end }}
     {{ with .Site.Params.Author.links }}
-      <nav class="obg-buttons">
-        {{ range $links := . }}
-          {{ range $type, $data := $links }}
-            {{ $href := $data }}
-            {{ $text := $type }}
-            {{ $target := "_blank" }}
-            {{ if reflect.IsMap $data }}
-              {{ with $data.href }}{{ $href = . }}{{ end }}
-              {{ with $data.text }}{{ $text = . }}{{ end }}
-              {{ with $data.target }}{{ $target = . }}{{ end }}
+      <section class="obg-section obg-community" aria-labelledby="obg-community-title">
+        <h2 id="obg-community-title" class="obg-section-title">Join the Community</h2>
+        <nav class="obg-buttons">
+          {{ range $links := . }}
+            {{ range $type, $data := $links }}
+              {{ $href := $data }}
+              {{ $text := $type }}
+              {{ $target := "_blank" }}
+              {{ if reflect.IsMap $data }}
+                {{ with $data.href }}{{ $href = . }}{{ end }}
+                {{ with $data.text }}{{ $text = . }}{{ end }}
+                {{ with $data.target }}{{ $target = . }}{{ end }}
+              {{ end }}
+              <a class="obg-button obg-button-{{ $type }}" href="{{ $href }}" target="{{ $target }}" rel="me noopener noreferrer">
+                {{ $text | emojify }}
+              </a>
             {{ end }}
-            <a class="obg-button obg-button-{{ $type }}" href="{{ $href }}" target="{{ $target }}" rel="me noopener noreferrer">
-              {{ $text | emojify }}
-            </a>
           {{ end }}
-        {{ end }}
-      </nav>
+        </nav>
+      </section>
     {{ end }}
     {{ with .Site.Params.contactEmail }}
       <section class="obg-contact" aria-labelledby="obg-contact-label">

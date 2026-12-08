@@ -9,13 +9,21 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [params]
   contactEmail = "contact@olderbrothergames.com"
 
+# "Play Now" banner: looping muted video in assets/ (WebM first, MP4 fallback)
+[params.playNow]
+  href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry"
+  webm = "hand-to-hand-wizardry-banner.webm"
+  mp4 = "hand-to-hand-wizardry-banner.mp4"
+  poster = "hand-to-hand-wizardry-banner-poster.webp"
+  alt = "Play Hand to Hand Wizardry on itch.io"
+
 [params.author]
   name = "Older Brother Games"
   image = "gameicon.png"
+  headline = "Two Bros Making Games"
   links = [
-    { itchio = { href = "https://vfs-gdpg.itch.io/hand-to-hand-wizardry", text = "Hand to Hand Wizardry" } },
     { instagram = { href = "https://www.instagram.com/olderbrothergames.dev/", text = "Instagram" } },
-    { discord = { href = "https://discord.gg/UHNvDjzvNR", text = "Join our Discord" } },
+    { discord = { href = "https://discord.gg/UHNvDjzvNR", text = "Discord" } },
   ]
 
 [markup.goldmark.renderer]

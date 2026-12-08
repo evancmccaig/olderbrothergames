@@ -68,16 +68,68 @@ body.dark\:bg-neutral-800 {
 }
 
 .obg-headline {
-  margin-top: 0.35rem;
-  font-size: 1.05rem;
+  margin-top: 1rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--obg-text-muted);
+}
+
+/* Sections: Play Now, Join the Community */
+.obg-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 38rem;
+  margin-top: 2.5rem;
+}
+
+.obg-section-title {
+  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--obg-text);
+}
+
+.obg-play-banner {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--obg-accent);
+  background: var(--obg-button);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.obg-play-banner video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 400;
+  object-fit: cover;
+  pointer-events: none; /* clicks go to the link, not the video */
+}
+
+.obg-play-banner:hover,
+.obg-play-banner:focus-visible {
+  border-color: var(--obg-accent-bright);
+  box-shadow: 0 4px 20px rgba(211, 24, 28, 0.45);
+  transform: translateY(-2px);
+}
+
+.obg-play-banner:focus-visible {
+  outline: 3px solid var(--obg-accent-bright);
+  outline-offset: 3px;
 }
 
 .obg-buttons {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 1.25rem;
   width: 100%;
   max-width: 38rem;
 }
@@ -194,7 +246,9 @@ footer a:hover {
 }
 
 @media (max-width: 640px) {
-  .obg-buttons { gap: 1.25rem; }
+  .obg-section { margin-top: 2rem; }
+  .obg-section-title { font-size: 1.05rem; }
+  .obg-headline { font-size: 1.2rem; }
   .obg-title { font-size: 1.6rem; }
   .obg-contact { margin-top: 2.5rem; }
   .obg-contact-email { font-size: 1.25rem; }
